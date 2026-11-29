@@ -2,14 +2,14 @@
 
 Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Grid& grid) {
   // Write your code here.
-  //
-  // These casts only silence "unused parameter" warnings while this is a
-  // stub. Delete them once you start using the parameters.
-  (void)startRow;
-  (void)startCol;
-  (void)endRow;
-  (void)endCol;
-  (void)grid;
+  Graph nodes = initializeNodes(grid);
+  Node startNode = nodes.at(startRow).at(startCol);
+  Node endNode = nodes.at(endRow).at(endCol);
+
+  startNode.distanceFromStart = 0;
+  endNode.estimatedDistanceToEnd = calculateManhattanDistance(startNode, endNode);
+
+
 
   return {};
 }
@@ -31,3 +31,7 @@ Graph initializeNodes(Grid grid) {
   
   return graph;
 };
+
+int calculateManhattanDistance(Node startNode, Node endNode) {
+  return 0;
+}

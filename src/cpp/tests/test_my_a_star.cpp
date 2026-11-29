@@ -84,3 +84,19 @@ TEST_F(MY_AStar, initializeNodes_aVectorGraph_aNodeGraph) {
       EXPECT_EQ(graph[r][c].value, grid[r][c]);
     }
 }
+
+// manhattanDistance: when correctDistance, expect correctResult.
+//
+// RED:   returns improper distance
+// GREEN: returns correct distance
+TEST_F(MY_AStar, manhattanDistance_correctDistance_correctResult) {
+  // arrange
+  Case test = CASES.at(0);
+  Graph graph = initializeNodes(test.grid);
+  Node startNode = graph[test.startRow][test.startCol];
+  Node endNode = graph[test.endRow][test.endCol];
+  // act
+  int result = calculateManhattanDistance(startNode, endNode);
+  // assert - make it fail for the right reason first
+  ASSERT_EQ(result, 6);
+}

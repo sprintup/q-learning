@@ -46,5 +46,6 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
 // reconstructPath), and implement them in AStar.cpp.
 
 Graph initializeNodes(Grid grid);
+int calculateManhattanDistance(Node startNode, Node endNode);
 
 #endif // ASTAR_H__

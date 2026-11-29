@@ -89,4 +89,6 @@ It's so much effort to get the first test to fail for the right reason. When I g
 
 Now that I'm working on making the test pass, I've just read 5.12 on Two-dimensional arrays and was thinking of changing the Grid in AStar.h into a multi-dimensional array instead of a vector of vectors, however, decided against it. First, the test cases use a variable size, so allocation would be more difficult. Especially as it relates to passing arrays as parameters. Second, the nested loop I'm making is easier to reason about and safer using vectors, because arrays provide room for out of range bugs as long as I use .at() instead of brackets (5.11). This is interesting, because one of the C++ implementations of A* in AlgoExpert uses bracket syntax, which I will not use. 
 
+Now I'm working on the unit test for calculating the manhattan distance. I started from a 'case' in the test and was getting an error 'expected an identifier' because 'case' is a reserved word for switches. Kind of an interesting little bug. I needed a little ai help to set the test up, because I didn't think to use the initializeNodes method to get the starNode and endNode to pass to manhattan project (I was trying to use a grid instead of a graph). 
+
 - [ ] Watch Dijstra's algorithm video
