@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <limits>
+#include "PriorityQueue.h"
 
 using namespace std;
 

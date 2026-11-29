@@ -100,3 +100,18 @@ TEST_F(MY_AStar, manhattanDistance_correctDistance_correctResult) {
   // assert - make it fail for the right reason first
   ASSERT_EQ(result, 6);
 }
+
+// MinHeap: when startNode, expect initializedMinHeap.
+//
+// RED:   does not initialize a min heap with this type of Node (not from hw)
+// GREEN: initilizes the start node and heap has exactly 1 node and min is start node
+TEST_F(MY_AStar, MinHeap_startNode_initializedMinHeap) {
+  // arrange
+  Case test = CASES.at(0);
+  Graph graph = initializeNodes(test.grid);
+  Node startNode = graph[test.startRow][test.startCol];
+  // act
+  pq* minHeap = init_priority_queue();
+  // assert - make it fail for the right reason first
+  ASSERT_EQ(minHeap->size, 1);
+}

@@ -9,7 +9,7 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
   startNode.distanceFromStart = 0;
   endNode.estimatedDistanceToEnd = calculateManhattanDistance(startNode, endNode);
 
-
+  pq* minHeap = init_priority_queue();
 
   return {};
 }
@@ -39,3 +39,4 @@ int calculateManhattanDistance(Node currentNode, Node endNode) {
   int endCol = endNode.col;
   return abs(currentRow - endRow) + abs(currentCol - endCol);
 }
+

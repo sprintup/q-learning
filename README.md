@@ -91,4 +91,6 @@ Now that I'm working on making the test pass, I've just read 5.12 on Two-dimensi
 
 Now I'm working on the unit test for calculating the manhattan distance. I started from a 'case' in the test and was getting an error 'expected an identifier' because 'case' is a reserved word for switches. Kind of an interesting little bug. I needed a little ai help to set the test up, because I didn't think to use the initializeNodes method to get the starNode and endNode to pass to manhattan project (I was trying to use a grid instead of a graph). 
 
+While implementing the MinHeap, I realized the homework implemented a max heap and I need a minheap for this project. I copied over hw#5 priority queue code into this project so I could modify it. I then ran into a problem with the CMakeLists.txt linking the priority queue twice. Once I removed the generated link to the old implementation, it compiled and the test failed as expected. 
+
 - [ ] Watch Dijstra's algorithm video

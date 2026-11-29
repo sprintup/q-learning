@@ -19,16 +19,13 @@ project(${ProjectId})
 set(USER_FILES
   code/AStar.h
   code/AStar.cpp
+  code/PriorityQueue.h
+  code/PriorityQueue.cpp
 )
 set(TEST_FILES
   tests/test_my_a_star.cpp
   tests/test_a_star.cpp
   tests/test_priority_queue.cpp
-)
-# Your hw-05 PriorityQueue, used only by tests/test_priority_queue.cpp.
-set(HW05_FILES
-  ${CMAKE_CURRENT_SOURCE_DIR}/../hw-05/code/PriorityQueue.h
-  ${CMAKE_CURRENT_SOURCE_DIR}/../hw-05/code/PriorityQueue.cpp
 )
 
 # Try to Find GTest
