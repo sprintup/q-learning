@@ -76,4 +76,11 @@ TEST_F(MY_AStar, initializeNodes_aVectorGraph_aNodeGraph) {
   // assert - make it fail for the right reason first
   ASSERT_EQ(grid.size(), graph.size());// rows (ai receommended)
   ASSERT_EQ(grid[0].size(),graph[0].size());// cols (ai receommended)
+  // this is a afterthought test I ask Ai to make to see if it would recommend any more test. 
+  for (size_t r = 0; r < grid.size(); ++r)
+    for (size_t c = 0; c < grid[r].size(); ++c) {
+      EXPECT_EQ(graph[r][c].row, r);
+      EXPECT_EQ(graph[r][c].col, c);
+      EXPECT_EQ(graph[r][c].value, grid[r][c]);
+    }
 }
