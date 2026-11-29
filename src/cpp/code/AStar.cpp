@@ -32,6 +32,10 @@ Graph initializeNodes(Grid grid) {
   return graph;
 };
 
-int calculateManhattanDistance(Node startNode, Node endNode) {
-  return 0;
+int calculateManhattanDistance(Node currentNode, Node endNode) {
+  int currentRow = currentNode.row;
+  int currentCol = currentNode.col;
+  int endRow = endNode.row;
+  int endCol = endNode.col;
+  return abs(currentRow - endRow) + abs(currentCol - endCol);
 }
