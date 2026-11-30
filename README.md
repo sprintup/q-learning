@@ -63,7 +63,6 @@ However, once I did that, I had changed the directory name from cu-cspb-2270-fal
 
 Then I was finally able to add the tasks from the homework that would allow me to use the debugger so I can start making the tests pass. 
 
-- [x] Read missed sections on heaps sections on 
 I'm going through different sections of the C++ book, finding how to make C++ implementations of different features of the algorithm. One feature I'm unable to find is how to initialize a float to infinity, which is part of the implementation from python for the values of g and f. As I was constructing the Node class I was searching for a way to initialize to infinity, but I can't find that section in the c++ book. I googled it and the top response was an Ai response, so I'm not sure how to avoid using the Ai response or if ignoring it would be valueable. Instead of needlessly getting low quality (straight answer) responses from google, I loaded an Ai session with a prompt to guide me instead of just giving me the answer. 
 
 ![](images/loading-ai.png)
@@ -96,5 +95,10 @@ While implementing the MinHeap, I realized the homework implemented a max heap a
 ### Min Heap
 
 I started off by reviewing 13.4 and then getting Ai to suggest how to change PriorityQueue.cpp into a MinHeap, however it' clear the tests in test_priority_queue.cpp would fail. Fixing the tests seemed like too much busy work to figure out which things had the lowest priority instead of the highest. So I had Ai update those tests so it would test for a minheap, then I could be sure my changes to PriorityQueue.cpp were actually successful. 
+
+I know this is all kind of extra, since C++ has std::priority_queue, but I got a few questions wrong on priority_queue's on the final (which I reviewed) and wanted to use this opportunity to practice. All I had to do was change the function names and flip a conditional in both percolate up and percolate down. However, I had ai review it after the tests were passing and it found some new issues, including how to fit it into A*. 
+
+- [x] Read missed sections on heaps sections on 
+
 
 - [ ] Watch Dijstra's algorithm video

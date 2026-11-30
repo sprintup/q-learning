@@ -4,13 +4,11 @@
 using namespace std;
 // Implement this after defining struct in .h file
 pq* init_priority_queue() {
-  // TODO
   pq* heap(new pq);
   return heap;
 }
 
 string peek_pq(pq*& queue) {
-  // TODO
   // peek_pq will access the highest priority element in the queue and return it
   // without modifying the queue. If the queue is empty it should return the empty
   // string.
@@ -19,7 +17,6 @@ string peek_pq(pq*& queue) {
 }
 
 void insert_pq(pq*& queue, string text, float priority) {
-  // TODO
   // insert_pq adds the given string to the queue, using the specified priority.
   // If there is a tie, the given string should be placed at the back of the group
   // that it ties with, so all other strings with this priority will be removed
@@ -31,14 +28,14 @@ void insert_pq(pq*& queue, string text, float priority) {
   queue->size++;
   int nodeIndex = queue->size - 1;
   queue->heap[nodeIndex] = n;
-  MaxHeapPercolateUp(queue, nodeIndex);
+  MinHeapPercolateUp(queue, nodeIndex);
 }
 
-void MaxHeapPercolateUp(pq*& queue, int nodeIndex) {
+void MinHeapPercolateUp(pq*& queue, int nodeIndex) {
   node* heapArray = queue->heap;
   while (nodeIndex > 0) {
     int parentIndex = (nodeIndex - 1) / 2;
-    if (heapArray[nodeIndex].priority <= heapArray[parentIndex].priority)
+    if (heapArray[nodeIndex].priority >= heapArray[parentIndex].priority)
       return;
     else {
       // swap heapArray[nodeIndex] and heapArray[parentIndex]
@@ -51,23 +48,19 @@ void MaxHeapPercolateUp(pq*& queue, int nodeIndex) {
 // 
 
 string remove_pq(pq*& queue) {
-  // TODO
   // remove_pq will access the highest priority element in the queue, remove it
   // from the queue, and return it. If the queue is empty it should return the
   // empty string ("").
-  print(queue, "before");
   node highestPriority = queue->heap[0];
   queue->heap[0] = queue->heap[queue->size - 1];
-  print(queue, "middle");
-
-  MaxHeapPercolateDown(0,queue);
-  print(queue, "after");
 
   queue->size--;
+  MinHeapPercolateDown(0,queue);
+
   return highestPriority.data;
 }
 
-void MaxHeapPercolateDown(int nodeIndex, pq*& queue) {
+void MinHeapPercolateDown(int nodeIndex, pq*& queue) {
   node* heapArray = queue->heap;
   int arraySize = queue->size;
   int childIndex = 2 * nodeIndex + 1;
@@ -75,22 +68,22 @@ void MaxHeapPercolateDown(int nodeIndex, pq*& queue) {
 
   while (childIndex < arraySize) {
     // Find the max among the node and all the node's children
-    int maxValue = value;
-    int maxIndex = -1;
+    float minValue = value;
+    int minIndex = -1;
     for (int i = 0; i < 2 && i + childIndex < arraySize; i++) {
-        if (heapArray[i + childIndex].priority > maxValue) {
-          maxValue = heapArray[i + childIndex].priority;
-          maxIndex = i + childIndex;
+        if (heapArray[i + childIndex].priority < minValue) {
+          minValue = heapArray[i + childIndex].priority;
+          minIndex = i + childIndex;
         }
     }
 
-    if (maxValue == value) {
+    if (minValue == value) {
         return;
     }
     else {
-      // swap heapArray[nodeIndex] and heapArray[maxIndex]
-      swap(nodeIndex, maxIndex, heapArray);
-      nodeIndex = maxIndex;
+      // swap heapArray[nodeIndex] and heapArray[minIndex]
+      swap(nodeIndex, minIndex, heapArray);
+      nodeIndex = minIndex;
       childIndex = 2 * nodeIndex + 1;
     }
   }

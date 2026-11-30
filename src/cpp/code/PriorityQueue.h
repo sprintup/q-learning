@@ -46,8 +46,8 @@ void insert_pq(pq*& queue, string text, float priority);
 string remove_pq(pq*& queue);
 
 //helpers
-void MaxHeapPercolateUp(pq*& queue, int nodeIndex);
-void MaxHeapPercolateDown(int nodeIndex, pq*& queue);
+void MinHeapPercolateUp(pq*& queue, int nodeIndex);
+void MinHeapPercolateDown(int nodeIndex, pq*& queue);
 void swap(int &nodeIndex, int &parentIndex, node*& heap);
 void print(pq*& queue, string s);
 
