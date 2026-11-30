@@ -1,9 +1,9 @@
-// Copied from src/hw-05/tests/test_hw.cpp (the PriorityQueue homework tests).
-// The only change is the #include path: it points at the hw-05 code so this
-// file tests your existing PriorityQueue without copying it into src/cpp.
-// Note: hw-05 is a MAX heap (highest priority comes out first). For A* you
-// want the node with the LOWEST f-score out first, i.e. a MIN heap.
-#include "../../hw-05/code/PriorityQueue.h"
+// Adapted from src/hw-05/tests/test_hw.cpp (the PriorityQueue homework tests).
+// These tests now expect a MIN heap: the LOWEST priority value comes out
+// first, which is what A* needs (smallest f-score first). The test names,
+// structure and API calls are unchanged from hw-05; only the expected
+// order is flipped.
+#include "../code/PriorityQueue.h"
 #include <gtest/gtest.h>
 
 #include <cmath>
@@ -83,26 +83,26 @@ TEST_F(test_PriorityQueue, TestInsertAndPeek) {
   string origGame = "Game Packet";
   insert_pq(queue, origGame, 5);
   front = peek_pq(queue);
-  ASSERT_EQ(front, origGame);
+  ASSERT_EQ(front, origCat); // 3 < 5, cat video stays at the front
   add_points_to_grade(1);
 
   string origMed = "Medical Packet";
   insert_pq(queue, origMed, 10.5);
   front = peek_pq(queue);
-  ASSERT_EQ(front, origMed);
+  ASSERT_EQ(front, origCat); // 10.5 is the largest, so it sinks
   add_points_to_grade(1);
 
-  // now insert things less important
+  // 3.1 is close to the minimum but not below it
   string origCat2 = "Another Cat Video";
   insert_pq(queue, origCat2, 3.1);
   front = peek_pq(queue);
-  ASSERT_EQ(front, origMed); // med packet should win
+  ASSERT_EQ(front, origCat); // 3 < 3.1, original cat video still wins
   add_points_to_grade(1);
 
   string origGame2 = "Another Game Packet";
   insert_pq(queue, origGame2, 1.5);
   front = peek_pq(queue);
-  ASSERT_EQ(front, origMed);
+  ASSERT_EQ(front, origGame2); // 1.5 is the new minimum
   add_points_to_grade(1);
 }
 
@@ -110,40 +110,42 @@ TEST_F(test_PriorityQueue, TestInsertAndRemove) {
   pq* queue = init_priority_queue();
   ASSERT_TRUE(queue);
 
-  insert_pq(queue, "Camel", 5.0);   // C
-  insert_pq(queue, "Aardvark", 10); // C A
-  insert_pq(queue, "Firefly", 2);   // F C A
-  insert_pq(queue, "Doggie", 7);    // F C D A
-  insert_pq(queue, "Gorilla", 5);   // F G C D A
-  insert_pq(queue, "Elephant", 11); // F G C D A E
-  insert_pq(queue, "Bobcat", 2);    // B F G C D A E
+  insert_pq(queue, "Camel", 5.0);   // 5
+  insert_pq(queue, "Aardvark", 10); // 10
+  insert_pq(queue, "Firefly", 2);   // 2
+  insert_pq(queue, "Doggie", 7);    // 7
+  insert_pq(queue, "Gorilla", 5);   // 5
+  insert_pq(queue, "Elephant", 11); // 11
+  insert_pq(queue, "Bobcat", 2);    // 2
 
+  // Min heap: removes come out in ascending priority order
+  // 2, 2, 5, 5, 7, 10, 11
   string popped;
-  popped = remove_pq(queue); // B F G C D A
-  ASSERT_EQ("Elephant", popped);
+  popped = remove_pq(queue); // first of the two 2s
+  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // B F G C D
-  ASSERT_EQ("Aardvark", popped);
+  popped = remove_pq(queue); // second of the two 2s
+  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // B F G C
+  popped = remove_pq(queue); // first of the two 5s
+  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
+  add_points_to_grade(1);
+
+  popped = remove_pq(queue); // second of the two 5s
+  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
+  add_points_to_grade(1);
+
+  popped = remove_pq(queue); // 7
   ASSERT_EQ("Doggie", popped);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // B F G
-  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
+  popped = remove_pq(queue); // 10
+  ASSERT_EQ("Aardvark", popped);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // B F
-  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
-  add_points_to_grade(1);
-
-  popped = remove_pq(queue); // B
-  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
-  add_points_to_grade(1);
-
-  popped = remove_pq(queue); // empty
-  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
+  popped = remove_pq(queue); // 11, queue is now empty
+  ASSERT_EQ("Elephant", popped);
   add_points_to_grade(1);
 }

@@ -93,4 +93,8 @@ Now I'm working on the unit test for calculating the manhattan distance. I start
 
 While implementing the MinHeap, I realized the homework implemented a max heap and I need a minheap for this project. I copied over hw#5 priority queue code into this project so I could modify it. I then ran into a problem with the CMakeLists.txt linking the priority queue twice. Once I removed the generated link to the old implementation, it compiled and the test failed as expected. 
 
+### Min Heap
+
+I started off by reviewing 13.4 and then getting Ai to suggest how to change PriorityQueue.cpp into a MinHeap, however it' clear the tests in test_priority_queue.cpp would fail. Fixing the tests seemed like too much busy work to figure out which things had the lowest priority instead of the highest. So I had Ai update those tests so it would test for a minheap, then I could be sure my changes to PriorityQueue.cpp were actually successful. 
+
 - [ ] Watch Dijstra's algorithm video

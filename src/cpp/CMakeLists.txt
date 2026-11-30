@@ -24,8 +24,8 @@ set(USER_FILES
 )
 set(TEST_FILES
   tests/test_my_a_star.cpp
-  tests/test_a_star.cpp
   tests/test_priority_queue.cpp
+  tests/test_a_star.cpp
 )
 
 # Try to Find GTest
