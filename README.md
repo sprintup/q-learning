@@ -100,5 +100,30 @@ I know this is all kind of extra, since C++ has std::priority_queue, but I got a
 
 - [x] Read missed sections on heaps sections on 
 
+### Refactoring priority queue into class
+This got kind of complicated, because I need to use a Node (AStar.h) instead of a node (PriorityQueue.h) without breaking the MinHeap. Ai was getting confused about how f was calculated and so I had to use my judgement when making these edits. My dependencies were backwards as well. I had to overload the constructor with a new signature that takes Node instead of node and then return the min heap. However, I actually didn't have to manipulate the inside of the pq function, but rather treated it as a black box. However, there is an issue with this PriorityQueue, because it doesn't handle if the priority is changed while already in the heap. Also, it uses arrays, which are not dynamic. Also, I'm recognizing this implementation is not an actual class itself, so I can't oop insert, which is kind of annoying.   
+
+In the middle of refactoring the priority queue into a minheap class, I kept getting low memory warnings on my computer and saw a sale on memory for cyber monday so I went and had some installed. Well, the technician bricked my computer and I had to go back to Microcenter to have them fix it again. Then I had to rearrange my file structure, including my source code, which messed up the path in the build cache. That  all took some time to figure out. 
+
+Refactoring the priority queue into a class also gave me some good practice focusing on separating .h and .cpp code. However, it really stressed my understanding of pointers and prefixes. Specifically, accessing the data within the print statement of ()[code/PriorityQueue.cpp] was especially interesting, because it uses both a object and a pointer. It meant changing 'data' ((struct for priority queue)[code/PriorityQueue.h]) from a string to a Node* ((struct for A*)[src/cpp/code/Node.h]). 
+
+### Pointer fun
+While my computer was being fixed (I had not pushed to github before it was bricked), I kind of went down a new rabbit hole with pointers, trying to get to the difference between peek(pq* queue) and peek(pq*& queue). Basically, since it takes a pointer from the test (TestEmptyPeek). I thought it was clearly pass by value vs pass by reference, but it is not. 
+
+With pq* you get a copy of the pointer, which in a lot of ways is pass by reference, but is actually pass by value because it is a different pointer to the same memory. A pointer is basically a box of memory that holds an address and when you copy the pointer you get 2 boxes of memory pointing to the original struct (allocated on the heap). That means you can modify the test queue values, but can't change the original test queue's pointer which is required for setting it to nullptr or pointing it to a different pq. Since it is a different pointer, it can be null but it won't change the original pointer. 
+
+Conversely, if you do pq&, it is basically a reference to the struct itself, which is not it's own box of memory, because no pointer is involved. This allows you to apply an alias to the name of the original queue, but it can't be null or reassigned. To use it you must pass an actual pq object, not a pointer to pq. 
+
+It's also important to note that a parameter of pq& is different than the addressOf operator, which returns a pointer, as in pq* p = &x; However, a definition of peek(pq& x) can still take peek(*y) because *y dereferences y (gives the struct the pointer points to, instead of the pointer itself). In sum, the addressOf operator ( &x ) returns a pointer while the dereference operator ( *y ) returns the struct. 
+
+With pq*& you get a reference to the original pointer. In addition, the type definitions should be read right to left, as in "& reference of * original pointer", whereas "pq&* would be * pointer to & reference" which doesn't make sense or compile. Nevertheless, pq*& would give me the the reference of the original pointer, which can still reach the struct. One last thing to know is use `.` syntax on the struct and `->` on the pointer. 
+
+I found this exercise to be very fulfilling, because I knew they were connected in some way, but didn't have an intuition yet. The key part that unlocked it for me was realizing a pointer is a separate box of memory from the struct and having come across this example of using peek in the test really solidified the different permutations of pointers and references as they relate to parameters and arguments. Here are a couple screenshots I'm going to include for posterity. 
+
+![](images/pointers.png)
+![](images/pointers-2.png)
+
+### after refactoring into class
+I ran into some circular reference errors which kept it from compiling and had to fix my tests. The problem was I had a node in priority_queue.h and Node in AStar.h. I refactored Node out into its own header file. The refactor broke the old priority queue tests, so I had Ai fix them after implementation so it would compile again. However when it made the tests, it found some bugs I had to fix, specifically in peak_pq and remove_pq not checking for 0. The process of simply changing it over wasn't perfect. 
 
 - [ ] Watch Dijstra's algorithm video

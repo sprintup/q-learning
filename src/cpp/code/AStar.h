@@ -4,22 +4,12 @@
 #include <vector>
 #include <string>
 #include <limits>
+#include "Node.h"
 #include "PriorityQueue.h"
 
 using namespace std;
 
-struct Node {
-  string id;
-  int row;
-  int col;
-  int value; 
-  int distanceFromStart = std::numeric_limits<int>::max();
-  int estimatedDistanceToEnd = std::numeric_limits<int>::max();;
-  Node* cameFrom = nullptr;
-  
-  Node(int row, int col, int value)
-    : id(std::to_string(row) + "-" + std::to_string(col)), row(row), col(col), value(value) {};
-};
+
 
 typedef vector<vector<int>> Grid;  // grid[row][col], 0 = open, 1 = wall
 typedef vector<vector<Node>> Graph;  // graph[row][col], 0 = open, 1 = wall

@@ -1,45 +1,47 @@
 #include "PriorityQueue.h"
 
 #include <iostream>
+
 using namespace std;
 // Implement this after defining struct in .h file
-pq* init_priority_queue() {
-  pq* heap(new pq);
-  return heap;
+MinHeap::MinHeap() {}
+
+MinHeap::MinHeap(Node* node) {
+  insert_pq(node);
 }
 
-string peek_pq(pq*& queue) {
+Node* MinHeap::peek_pq() {
   // peek_pq will access the highest priority element in the queue and return it
   // without modifying the queue. If the queue is empty it should return the empty
   // string.
 
-  return queue->heap[0].data;
+  return heap[0].data;
 }
 
-void insert_pq(pq*& queue, string text, float priority) {
+void MinHeap::insert_pq(Node*& nodeIn) {
   // insert_pq adds the given string to the queue, using the specified priority.
   // If there is a tie, the given string should be placed at the back of the group
   // that it ties with, so all other strings with this priority will be removed
   // first.
   node n;
-  n.data = text;
-  n.priority = priority;
+  n.data = nodeIn;
+  n.priority = nodeIn->estimatedDistanceToEnd;
   
-  queue->size++;
-  int nodeIndex = queue->size - 1;
-  queue->heap[nodeIndex] = n;
-  MinHeapPercolateUp(queue, nodeIndex);
+  size++;
+  int nodeIndex = size - 1;
+  heap[nodeIndex] = n;
+  MinHeapPercolateUp(nodeIndex);
 }
 
-void MinHeapPercolateUp(pq*& queue, int nodeIndex) {
-  node* heapArray = queue->heap;
+void MinHeap::MinHeapPercolateUp(int nodeIndex) {
+  node* heapArray = heap;
   while (nodeIndex > 0) {
     int parentIndex = (nodeIndex - 1) / 2;
     if (heapArray[nodeIndex].priority >= heapArray[parentIndex].priority)
       return;
     else {
       // swap heapArray[nodeIndex] and heapArray[parentIndex]
-      swap(nodeIndex, parentIndex, heapArray);
+      swap(nodeIndex, parentIndex);
       nodeIndex = parentIndex;
     }
   }
@@ -47,22 +49,22 @@ void MinHeapPercolateUp(pq*& queue, int nodeIndex) {
 
 // 
 
-string remove_pq(pq*& queue) {
+Node* MinHeap::remove_pq() {
   // remove_pq will access the highest priority element in the queue, remove it
   // from the queue, and return it. If the queue is empty it should return the
   // empty string ("").
-  node highestPriority = queue->heap[0];
-  queue->heap[0] = queue->heap[queue->size - 1];
+  node highestPriority = heap[0];
+  heap[0] = heap[size - 1];
 
-  queue->size--;
-  MinHeapPercolateDown(0,queue);
+  size--;
+  MinHeapPercolateDown(0);
 
   return highestPriority.data;
 }
 
-void MinHeapPercolateDown(int nodeIndex, pq*& queue) {
-  node* heapArray = queue->heap;
-  int arraySize = queue->size;
+void MinHeap::MinHeapPercolateDown(int nodeIndex) {
+  node* heapArray = heap;
+  int arraySize = size;
   int childIndex = 2 * nodeIndex + 1;
   float value = heapArray[nodeIndex].priority;
 
@@ -82,14 +84,14 @@ void MinHeapPercolateDown(int nodeIndex, pq*& queue) {
     }
     else {
       // swap heapArray[nodeIndex] and heapArray[minIndex]
-      swap(nodeIndex, minIndex, heapArray);
+      swap(nodeIndex, minIndex);
       nodeIndex = minIndex;
       childIndex = 2 * nodeIndex + 1;
     }
   }
 }
 
-void swap(int &nodeIndex, int &parentIndex, node*& heap)
+void MinHeap::swap(int &nodeIndex, int &parentIndex)
 {
   // swap heapArray[nodeIndex] and heapArray[parentIndex]
   node temp = heap[nodeIndex];
@@ -97,13 +99,13 @@ void swap(int &nodeIndex, int &parentIndex, node*& heap)
   heap[parentIndex] = temp;
 }
 
-void print(pq*& queue, string s){
+void MinHeap::print(string s){
   cout << "\n" << s << "\n";
-  for (int i = 0; i < queue->size; i++) {
+  for (int i = 0; i < size; i++) {
       cout << i << ": "
-          << queue->heap[i].data
+          << heap[i].data->value
           << " "
-          << queue->heap[i].priority
+          << heap[i].priority
           << endl;
   }
 }

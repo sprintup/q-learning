@@ -111,7 +111,7 @@ TEST_F(MY_AStar, MinHeap_startNode_initializedMinHeap) {
   Graph graph = initializeNodes(test.grid);
   Node startNode = graph[test.startRow][test.startCol];
   // act
-  pq* minHeap = init_priority_queue();
+  MinHeap minHeap = MinHeap(&startNode);
   // assert - make it fail for the right reason first
-  ASSERT_EQ(minHeap->size, 1);
+  ASSERT_EQ(minHeap.size, 1);
 }

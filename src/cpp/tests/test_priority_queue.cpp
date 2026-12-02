@@ -1,8 +1,8 @@
 // Adapted from src/hw-05/tests/test_hw.cpp (the PriorityQueue homework tests).
-// These tests now expect a MIN heap: the LOWEST priority value comes out
-// first, which is what A* needs (smallest f-score first). The test names,
-// structure and API calls are unchanged from hw-05; only the expected
-// order is flipped.
+// Min-heap version, translated to the MinHeap / Node* API.
+// estimatedDistanceToEnd is an int, so the old decimal priorities
+// (3, 5, 10.5, 3.1, 1.5) are scaled by 10 in TestInsertAndPeek.
+#include "../code/Node.h"
 #include "../code/PriorityQueue.h"
 #include <gtest/gtest.h>
 
@@ -58,94 +58,110 @@ double test_PriorityQueue::total_grade = 0;
 double test_PriorityQueue::max_grade = 22;
 
 TEST_F(test_PriorityQueue, TestInitialize) {
-  pq* queue = init_priority_queue();
+  MinHeap* queue = new MinHeap();
   ASSERT_TRUE(queue);
   add_points_to_grade(5);
 }
 
 TEST_F(test_PriorityQueue, TestEmptyPeek) {
-  pq* queue = init_priority_queue();
+  MinHeap* queue = new MinHeap();
   ASSERT_TRUE(queue);
-  ASSERT_EQ("", peek_pq(queue)); // should return empty string for empty list
+  ASSERT_EQ(nullptr, queue->peek_pq()); // should return nullptr for empty list
   add_points_to_grade(5);
 }
 
 TEST_F(test_PriorityQueue, TestInsertAndPeek) {
-  pq* queue = init_priority_queue();
+  MinHeap* queue = new MinHeap();
   ASSERT_TRUE(queue);
 
-  string origCat = string("Cat Video");
-  insert_pq(queue, origCat, 3);
-  string front = peek_pq(queue);
-  ASSERT_EQ(front, origCat);
+  Node origCat(0, 0, 0);
+  origCat.estimatedDistanceToEnd = 30;
+  Node* p = &origCat;
+  queue->insert_pq(p);
+  Node* front = queue->peek_pq();
+  ASSERT_EQ(front, &origCat);
   add_points_to_grade(1);
 
-  string origGame = "Game Packet";
-  insert_pq(queue, origGame, 5);
-  front = peek_pq(queue);
-  ASSERT_EQ(front, origCat); // 3 < 5, cat video stays at the front
+  Node origGame(0, 1, 0);
+  origGame.estimatedDistanceToEnd = 50;
+  p = &origGame;
+  queue->insert_pq(p);
+  front = queue->peek_pq();
+  ASSERT_EQ(front, &origCat);
   add_points_to_grade(1);
 
-  string origMed = "Medical Packet";
-  insert_pq(queue, origMed, 10.5);
-  front = peek_pq(queue);
-  ASSERT_EQ(front, origCat); // 10.5 is the largest, so it sinks
+  Node origMed(0, 2, 0);
+  origMed.estimatedDistanceToEnd = 105;
+  p = &origMed;
+  queue->insert_pq(p);
+  front = queue->peek_pq();
+  ASSERT_EQ(front, &origCat);
   add_points_to_grade(1);
 
-  // 3.1 is close to the minimum but not below it
-  string origCat2 = "Another Cat Video";
-  insert_pq(queue, origCat2, 3.1);
-  front = peek_pq(queue);
-  ASSERT_EQ(front, origCat); // 3 < 3.1, original cat video still wins
+  Node origCat2(0, 3, 0);
+  origCat2.estimatedDistanceToEnd = 31;
+  p = &origCat2;
+  queue->insert_pq(p);
+  front = queue->peek_pq();
+  ASSERT_EQ(front, &origCat);
   add_points_to_grade(1);
 
-  string origGame2 = "Another Game Packet";
-  insert_pq(queue, origGame2, 1.5);
-  front = peek_pq(queue);
-  ASSERT_EQ(front, origGame2); // 1.5 is the new minimum
+  Node origGame2(0, 4, 0);
+  origGame2.estimatedDistanceToEnd = 15;
+  p = &origGame2;
+  queue->insert_pq(p);
+  front = queue->peek_pq();
+  ASSERT_EQ(front, &origGame2);
   add_points_to_grade(1);
 }
 
 TEST_F(test_PriorityQueue, TestInsertAndRemove) {
-  pq* queue = init_priority_queue();
+  MinHeap* queue = new MinHeap();
   ASSERT_TRUE(queue);
 
-  insert_pq(queue, "Camel", 5.0);   // 5
-  insert_pq(queue, "Aardvark", 10); // 10
-  insert_pq(queue, "Firefly", 2);   // 2
-  insert_pq(queue, "Doggie", 7);    // 7
-  insert_pq(queue, "Gorilla", 5);   // 5
-  insert_pq(queue, "Elephant", 11); // 11
-  insert_pq(queue, "Bobcat", 2);    // 2
+  Node camel(0, 0, 0);    camel.estimatedDistanceToEnd = 5;
+  Node aardvark(0, 1, 0); aardvark.estimatedDistanceToEnd = 10;
+  Node firefly(0, 2, 0);  firefly.estimatedDistanceToEnd = 2;
+  Node doggie(0, 3, 0);   doggie.estimatedDistanceToEnd = 7;
+  Node gorilla(0, 4, 0);  gorilla.estimatedDistanceToEnd = 5;
+  Node elephant(0, 5, 0); elephant.estimatedDistanceToEnd = 11;
+  Node bobcat(0, 6, 0);   bobcat.estimatedDistanceToEnd = 2;
 
-  // Min heap: removes come out in ascending priority order
-  // 2, 2, 5, 5, 7, 10, 11
-  string popped;
-  popped = remove_pq(queue); // first of the two 2s
-  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
+  Node* p;
+  p = &camel;    queue->insert_pq(p);
+  p = &aardvark; queue->insert_pq(p);
+  p = &firefly;  queue->insert_pq(p);
+  p = &doggie;   queue->insert_pq(p);
+  p = &gorilla;  queue->insert_pq(p);
+  p = &elephant; queue->insert_pq(p);
+  p = &bobcat;   queue->insert_pq(p);
+
+  Node* popped;
+  popped = queue->remove_pq();
+  ASSERT_TRUE(popped == &firefly || popped == &bobcat);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // second of the two 2s
-  ASSERT_TRUE(popped == "Firefly" || popped == "Bobcat");
+  popped = queue->remove_pq();
+  ASSERT_TRUE(popped == &firefly || popped == &bobcat);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // first of the two 5s
-  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
+  popped = queue->remove_pq();
+  ASSERT_TRUE(popped == &camel || popped == &gorilla);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // second of the two 5s
-  ASSERT_TRUE(popped == "Camel" || popped == "Gorilla");
+  popped = queue->remove_pq();
+  ASSERT_TRUE(popped == &camel || popped == &gorilla);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // 7
-  ASSERT_EQ("Doggie", popped);
+  popped = queue->remove_pq();
+  ASSERT_EQ(&doggie, popped);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // 10
-  ASSERT_EQ("Aardvark", popped);
+  popped = queue->remove_pq();
+  ASSERT_EQ(&aardvark, popped);
   add_points_to_grade(1);
 
-  popped = remove_pq(queue); // 11, queue is now empty
-  ASSERT_EQ("Elephant", popped);
+  popped = queue->remove_pq();
+  ASSERT_EQ(&elephant, popped);
   add_points_to_grade(1);
 }
