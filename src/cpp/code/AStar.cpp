@@ -18,6 +18,27 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
       break;
 
     vector<Node*> neighbors = getNeighborNodes(currentMinDistanceNode, nodes);    
+    for (Node* neighbor : neighbors) {
+
+      if (neighbor->value == 1)
+        continue;
+      
+      int tenativeDistanceToNeighbor = currentMinDistanceNode->distanceFromStart + 1;
+      
+      if (tenativeDistanceToNeighbor >= neighbor->distanceFromStart) // don't go furthur away
+        continue;
+
+      neighbor->cameFrom = currentMinDistanceNode;
+      neighbor->distanceFromStart = tenativeDistanceToNeighbor;
+      // adding h score to g score for f score
+      neighbor->estimatedDistanceToEnd = tenativeDistanceToNeighbor + calculateManhattanDistance(*neighbor, endNode);
+
+      // add neighbors to heap, or update if they're inside
+      if (!nodesToVisit.contains(neighbor))
+        nodesToVisit.insert_pq(neighbor);
+      else
+        nodesToVisit.update(neighbor);
+    }
     
   }
   

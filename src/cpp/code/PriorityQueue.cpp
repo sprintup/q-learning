@@ -109,3 +109,10 @@ void MinHeap::print(string s){
           << endl;
   }
 }
+
+bool MinHeap::contains(Node* item) {
+  return false;
+}
+void MinHeap::update(Node* item) {
+
+}

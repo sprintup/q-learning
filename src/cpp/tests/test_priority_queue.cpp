@@ -55,7 +55,7 @@ protected:
 };
 
 double test_PriorityQueue::total_grade = 0;
-double test_PriorityQueue::max_grade = 22;
+double test_PriorityQueue::max_grade = 26;
 
 TEST_F(test_PriorityQueue, TestInitialize) {
   MinHeap* queue = new MinHeap();
@@ -164,4 +164,70 @@ TEST_F(test_PriorityQueue, TestInsertAndRemove) {
   popped = queue->remove_pq();
   ASSERT_EQ(&elephant, popped);
   add_points_to_grade(1);
+}
+
+TEST_F(test_PriorityQueue, TestContains) {
+  MinHeap* queue = new MinHeap();
+  ASSERT_TRUE(queue);
+
+  Node inHeap(0, 0, 0);     inHeap.estimatedDistanceToEnd = 5;
+  Node alsoInHeap(0, 1, 0); alsoInHeap.estimatedDistanceToEnd = 3;
+  Node notInHeap(0, 2, 0);  notInHeap.estimatedDistanceToEnd = 5; // same priority, different address
+  Node removed(0, 3, 0);    removed.estimatedDistanceToEnd = 1;
+
+  // Empty heap contains nothing.
+  ASSERT_FALSE(queue->contains(&inHeap));
+  ASSERT_FALSE(queue->contains(nullptr));
+
+  Node* p;
+  p = &removed;    queue->insert_pq(p);
+  ASSERT_TRUE(queue->contains(&removed));
+
+  // After removal the node's old slot may still hold its pointer,
+  // but it is past size, so contains must say false.
+  ASSERT_EQ(&removed, queue->remove_pq());
+  ASSERT_FALSE(queue->contains(&removed));
+
+  p = &inHeap;     queue->insert_pq(p);
+  ASSERT_FALSE(queue->contains(&notInHeap));
+  p = &alsoInHeap; queue->insert_pq(p);
+
+  ASSERT_TRUE(queue->contains(&inHeap));
+  ASSERT_FALSE(queue->contains(&notInHeap));
+  ASSERT_TRUE(queue->contains(&alsoInHeap));
+  ASSERT_FALSE(queue->contains(&removed));
+  ASSERT_FALSE(queue->contains(nullptr));
+  add_points_to_grade(2);
+}
+
+TEST_F(test_PriorityQueue, TestUpdateDecreaseKey) {
+  MinHeap* queue = new MinHeap();
+  ASSERT_TRUE(queue);
+
+  Node camel(0, 0, 0);    camel.estimatedDistanceToEnd = 5;
+  Node aardvark(0, 1, 0); aardvark.estimatedDistanceToEnd = 10;
+  Node firefly(0, 2, 0);  firefly.estimatedDistanceToEnd = 2;
+  Node doggie(0, 3, 0);   doggie.estimatedDistanceToEnd = 7;
+  Node elephant(0, 4, 0); elephant.estimatedDistanceToEnd = 11;
+
+  Node* p;
+  p = &camel;    queue->insert_pq(p);
+  p = &aardvark; queue->insert_pq(p);
+  p = &firefly;  queue->insert_pq(p);
+  p = &doggie;   queue->insert_pq(p);
+  p = &elephant; queue->insert_pq(p);
+
+  ASSERT_EQ(&firefly, queue->peek_pq());
+
+  // A* found a shorter path to elephant: lower its f below the current min.
+  elephant.estimatedDistanceToEnd = 1;
+  queue->update(&elephant);
+
+  ASSERT_EQ(&elephant, queue->peek_pq());
+  ASSERT_EQ(&elephant, queue->remove_pq());
+  ASSERT_EQ(&firefly, queue->remove_pq());
+  ASSERT_EQ(&camel, queue->remove_pq());
+  ASSERT_EQ(&doggie, queue->remove_pq());
+  ASSERT_EQ(&aardvark, queue->remove_pq());
+  add_points_to_grade(2);
 }

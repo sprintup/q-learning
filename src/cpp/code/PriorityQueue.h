@@ -21,6 +21,8 @@ class MinHeap {
     void insert_pq(Node*& node);
     Node* remove_pq();
     void print(string s);
+    bool contains(Node* item);
+    void update(Node* item);
   private:
     node heap[INITIAL_PQ_CAPACITY];
     void MinHeapPercolateUp(int nodeIndex);
