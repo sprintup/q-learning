@@ -137,4 +137,7 @@ I didn't know you could iterate over objects using a for loop like for (Node* n 
 ### priority queue updates
 At this point I'm running very low on time and so I just had Ai implement the contains and update methods, because I figure I could have just used the std priority queue anyway. Plus I need to still get to the reconstructPath function, which is actually part of the algorithm that this project is about. 
 
+### reverse path
+I scaffolded the test and methods, but the test would be a bit tedious to make, so I had Ai generate it. 
+
 - [ ] Watch Dijstra's algorithm video

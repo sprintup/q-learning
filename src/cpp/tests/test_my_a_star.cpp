@@ -147,3 +147,29 @@ TEST_F(MY_AStar, getNeighborNodes_NodeAndGraph_ReturnsNeighbors) {
         << "missing neighbor " << e->id;
   }
 }
+
+// reconstructPath: when endNode, expect returnsReversePath.
+//
+// RED:   does not return the reverse path
+// GREEN: returns the revers path
+TEST_F(MY_AStar, reconstructPath_endNode_returnsReversePath) {
+  // (test body written by Claude at Stephen's request)
+  // arrange
+  Grid grid = {
+      {0, 0},
+      {0, 0},
+  };
+  Graph graph = initializeNodes(grid);
+  Node& start = graph.at(0).at(0);
+  Node& middle = graph.at(0).at(1);
+  Node& end = graph.at(1).at(1);
+  // chain built backwards, the way A* leaves it: end -> middle -> start
+  end.cameFrom = &middle;
+  middle.cameFrom = &start;
+  // act
+  Path path = reconstructPath(end);
+  // assert - make it fail for the right reason first
+  // reversed: goes start -> end, both included
+  Path expected = {{0, 0}, {0, 1}, {1, 1}};
+  ASSERT_EQ(expected, path);
+}

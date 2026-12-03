@@ -39,7 +39,7 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
       else
         nodesToVisit.update(neighbor);
     }
-    
+    return reconstructPath(endNode);
   }
   
 
@@ -92,4 +92,8 @@ vector<Node*> getNeighborNodes(Node* node, Graph& nodes) {
   
 
   return neighbors;
+}
+
+Path reconstructPath(Node& endNode){
+  return {};
 }
