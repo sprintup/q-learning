@@ -140,4 +140,24 @@ At this point I'm running very low on time and so I just had Ai implement the co
 ### reverse path
 I scaffolded the test and methods, but the test would be a bit tedious to make, so I had Ai generate it. 
 
+When implementing, a new challenge was recognizing when to pass curly braces instead of square brackets to push_back, because curley braces initialize a vector, however brackets don't initialize an array, but rather allow for sizing of an array. Also, figuring out how to reverse the path was interesting, because C++ reverses it in place instead of making it's own object like Python. Anyway, a bug that I ran into was I wrote 
+```
+Node currentNode = endNode;
+```
+which I thought might give me a copy of endNode, but I was wrong and I needed to write 
+```
+Node* currentNode = &endNode;
+```
+So I needed to make a pointer instead of a copy, because a pointer can be null, which is what I need to test in the loop. The loop needed to run until there were no nodes left in cameFrom. 
+
+### Finishing Up
+
+The tests are passing. 
+
+
+![](images/passing-tests.png)
+
+## Next Steps
+Now I can start trying to implement q-learning.
+
 - [ ] Watch Dijstra's algorithm video

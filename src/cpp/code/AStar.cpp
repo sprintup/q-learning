@@ -1,4 +1,5 @@
 #include "AStar.h"
+#include <algorithm>
 
 Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Grid& grid) {
   // Write your code here.
@@ -39,11 +40,8 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
       else
         nodesToVisit.update(neighbor);
     }
-    return reconstructPath(endNode);
   }
-  
-
-  return {};
+  return reconstructPath(endNode);
 }
 
 Graph initializeNodes(Grid grid) {
@@ -95,5 +93,18 @@ vector<Node*> getNeighborNodes(Node* node, Graph& nodes) {
 }
 
 Path reconstructPath(Node& endNode){
-  return {};
+  if (!endNode.cameFrom)
+    return {};
+    
+  Node* currentNode = &endNode;
+  Path path;
+
+  while (currentNode != nullptr)
+  {
+    path.push_back({currentNode->row, currentNode->col});
+    currentNode = currentNode->cameFrom;
+  }
+  std::reverse(path.begin(), path.end());
+  
+  return path;
 }
