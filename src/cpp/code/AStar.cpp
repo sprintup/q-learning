@@ -3,13 +3,24 @@
 Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Grid& grid) {
   // Write your code here.
   Graph nodes = initializeNodes(grid);
-  Node startNode = nodes.at(startRow).at(startCol);
-  Node endNode = nodes.at(endRow).at(endCol);
+  Node& startNode = nodes.at(startRow).at(startCol);
+  Node& endNode = nodes.at(endRow).at(endCol);
 
   startNode.distanceFromStart = 0;
   endNode.estimatedDistanceToEnd = calculateManhattanDistance(startNode, endNode);
 
-  MinHeap minHeap = MinHeap(&startNode);
+  MinHeap nodesToVisit = MinHeap(&startNode);
+  while (nodesToVisit.size > 0)
+  {
+    Node* currentMinDistanceNode = nodesToVisit.remove_pq();
+
+    if (currentMinDistanceNode == &endNode)
+      break;
+
+    vector<Node*> neighbors = getNeighborNodes(currentMinDistanceNode, nodes);    
+    
+  }
+  
 
   return {};
 }
@@ -40,3 +51,8 @@ int calculateManhattanDistance(Node currentNode, Node endNode) {
   return abs(currentRow - endRow) + abs(currentCol - endCol);
 }
 
+vector<Node*> getNeighborNodes(Node* node, Graph& graph) {
+  vector<Node*> neighbors;
+
+  return neighbors;
+}

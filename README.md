@@ -126,4 +126,10 @@ I found this exercise to be very fulfilling, because I knew they were connected 
 ### after refactoring into class
 I ran into some circular reference errors which kept it from compiling and had to fix my tests. The problem was I had a node in priority_queue.h and Node in AStar.h. I refactored Node out into its own header file. The refactor broke the old priority queue tests, so I had Ai fix them after implementation so it would compile again. However when it made the tests, it found some bugs I had to fix, specifically in peak_pq and remove_pq not checking for 0. The process of simply changing it over wasn't perfect. 
 
+
+### Neighbor Nodes
+I'm starting to run low on time and decided to have Ai help scaffold the test for returning neighbors, since it will be tedious to look at the grid and assert the correct neighbors returned. At this point I've written 3 tests, which seems sufficient for the assignment. In practice, I hardly write tests unless asked, but it is nice to have to keep me on track. 
+
+One of the things I found difficult about switching from the python implementation to C++ is determining the type to use. For instance, getNeighborNodes returns a array in python and I knew I shouldn't use an array in C++, but rather a vector of Node pointers. Similarly, the parameters of Node* and Graph& are still a little fuzzy for me. Basically, we pass a Node* for the node because the return type can't be a vector<Node&> which wouldn't compile. Also, containers like the heap can't hold references, which is why we have pointers to begin with, and we want to be consistent, so we just pass Node*. Comparatively, the Graph& is pass by reference, so the it doesn't copy and leave dangling pointers in the test. At first glance, it seems simple to change from python to C++, but it's actually a little more complicated. 
+
 - [ ] Watch Dijstra's algorithm video

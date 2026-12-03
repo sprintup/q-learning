@@ -19,6 +19,7 @@
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
 #include "test_a_star.h"
 
 using namespace std;
@@ -114,4 +115,35 @@ TEST_F(MY_AStar, MinHeap_startNode_initializedMinHeap) {
   MinHeap minHeap = MinHeap(&startNode);
   // assert - make it fail for the right reason first
   ASSERT_EQ(minHeap.size, 1);
+}
+
+// getNeighborNodes: when NodeAndGraph, expect ReturnsNeighbors.
+//
+// RED:   does not return all the neighbors of the nodes
+// GREEN: returns all the neighbors of the given node
+TEST_F(MY_AStar, getNeighborNodes_NodeAndGraph_ReturnsNeighbors) {
+  // (test body written by Claude at Stephen's request)
+  // arrange
+  Grid grid = {
+      {0, 0, 0},
+      {0, 0, 0},
+      {0, 0, 0},
+  };
+  Graph graph = initializeNodes(grid);
+  Node* middle = &graph.at(1).at(1);
+  // act
+  vector<Node*> neighbors = getNeighborNodes(middle, graph);
+  // assert - make it fail for the right reason first
+  // no diagonals: only up, down, left, right
+  ASSERT_EQ(neighbors.size(), 4u);
+  vector<Node*> expected = {
+      &graph.at(0).at(1),  // up
+      &graph.at(2).at(1),  // down
+      &graph.at(1).at(0),  // left
+      &graph.at(1).at(2),  // right
+  };
+  for (Node* e : expected) {
+    EXPECT_NE(find(neighbors.begin(), neighbors.end(), e), neighbors.end())
+        << "missing neighbor " << e->id;
+  }
 }
