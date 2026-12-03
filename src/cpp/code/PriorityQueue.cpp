@@ -110,9 +110,25 @@ void MinHeap::print(string s){
   }
 }
 
+// Written by Claude at Stephen's request.
+// Linear search by address over the live part of the heap.
 bool MinHeap::contains(Node* item) {
+  for (int i = 0; i < size; i++) {
+    if (heap[i].data == item)
+      return true;
+  }
   return false;
 }
-void MinHeap::update(Node* item) {
 
+// Written by Claude at Stephen's request.
+// Decrease-key: refresh the node's priority from estimatedDistanceToEnd,
+// then percolate it up toward the root.
+void MinHeap::update(Node* item) {
+  for (int i = 0; i < size; i++) {
+    if (heap[i].data == item) {
+      heap[i].priority = item->estimatedDistanceToEnd;
+      MinHeapPercolateUp(i);
+      return;
+    }
+  }
 }

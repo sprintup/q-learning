@@ -134,4 +134,7 @@ One of the things I found difficult about switching from the python implementati
 
 I didn't know you could iterate over objects using a for loop like for (Node* n : n). I thought we were stuck with for (size_t i = 0; i < count; i++). At this point the algorithm is moving along pretty easily, however, there are a couple things left to implement in the priority queue, and that is a contains method and update method. I'm going to have Ai write the tests for these functions and then work on their implementations. Of course the first time I ran it with the generated tests, contains passed, so I had to make it rework the test to be more strict. However, apparently the issue is that my stub doesn't return a value (declares returning a bool) which test can't catch. So I had to add return false; to make the test finally fail. It's nice to think about how these little lessons add up. 
 
+### priority queue updates
+At this point I'm running very low on time and so I just had Ai implement the contains and update methods, because I figure I could have just used the std priority queue anyway. Plus I need to still get to the reconstructPath function, which is actually part of the algorithm that this project is about. 
+
 - [ ] Watch Dijstra's algorithm video
