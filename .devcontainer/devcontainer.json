@@ -1,0 +1,15 @@
+{
+  "name": "A* C++ (CMake + GoogleTest)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:3-ubuntu24.04",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y cmake libgtest-dev && cmake -S src/cpp -B src/cpp/build && cmake --build src/cpp/build",
+  "customizations": {
+    "codespaces": { "openFiles": ["readme-codespaces.md"] },
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "ms-vscode.cmake-tools"],
+      "settings": {
+        "cmake.sourceDirectory": "${workspaceFolder}/src/cpp",
+        "cmake.buildDirectory": "${workspaceFolder}/src/cpp/build"
+      }
+    }
+  }
+}
