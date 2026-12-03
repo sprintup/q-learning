@@ -51,8 +51,24 @@ int calculateManhattanDistance(Node currentNode, Node endNode) {
   return abs(currentRow - endRow) + abs(currentCol - endCol);
 }
 
-vector<Node*> getNeighborNodes(Node* node, Graph& graph) {
+vector<Node*> getNeighborNodes(Node* node, Graph& nodes) {
   vector<Node*> neighbors;
+  
+  int numRows = nodes.size();
+  int numCols = nodes.at(0).size();
+
+  int row = node->row;
+  int col = node->col;
+
+  if (row < numRows - 1) //Down
+    neighbors.push_back(&nodes.at(row + 1).at(col));
+  if (row > 0) // Up
+    neighbors.push_back(&nodes.at(row - 1).at(col));
+  if (col < numCols - 1) // Right
+    neighbors.push_back(&nodes.at(row).at(col + 1));
+  if (col > 0) // Left
+    neighbors.push_back(&nodes.at(row).at(col - 1));
+  
 
   return neighbors;
 }

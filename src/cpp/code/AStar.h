@@ -38,6 +38,6 @@ Path aStarAlgorithm(int startRow, int startCol, int endRow, int endCol, const Gr
 
 Graph initializeNodes(Grid grid);
 int calculateManhattanDistance(Node currentNode, Node endNode);
-vector<Node*> getNeighborNodes(Node* node, Graph& graph);
+vector<Node*> getNeighborNodes(Node* node, Graph& nodes);
 
 #endif // ASTAR_H__
